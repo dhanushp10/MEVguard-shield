@@ -1,0 +1,785 @@
+{
+ "meta": {
+  "generated_at": "2026-11-10T02:53:16+00:00",
+  "environment": "Python AMM simulator (synthetic scenarios); not Ethereum mainnet data",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v338-x86_64-with-glibc2.39",
+  "generator_version": "1.0.0",
+  "model_version": "mevguard-fusion-1.0.0",
+  "rule_version": "rules-1.0.0",
+  "weights": {
+   "timing": 0.3,
+   "graph": 0.25,
+   "economic": 0.45
+  },
+  "thresholds": {
+   "medium": 0.45,
+   "high": 0.7
+  },
+  "splits": {
+   "validation": {
+    "seed": 20261,
+    "per_family": 20,
+    "n": 200
+   },
+   "test": {
+    "seed": 20262,
+    "per_family": 40,
+    "n": 400
+   }
+  },
+  "modes": [
+   "baseline",
+   "fixed",
+   "agent_assisted"
+  ],
+  "agent_assisted_user_model": "user accepts the recommendation unchanged",
+  "attacker_model": "non-adaptive: identical attacker transactions in all three modes"
+ },
+ "tuning": {
+  "split": "validation",
+  "n": 200,
+  "criterion": "max F1; ties -> closest to provisional default",
+  "provisional_medium_threshold": 0.45,
+  "selected_medium_threshold": 0.45,
+  "selected_high_threshold": 0.7,
+  "n_thresholds_tied_at_best_f1": 11
+ },
+ "validation": {
+  "detection_headline": {
+   "n": 200,
+   "tp": 80,
+   "fp": 0,
+   "tn": 86,
+   "fn": 34,
+   "precision": 1.0,
+   "recall": 0.701754,
+   "f1": 0.824742,
+   "false_positive_rate": 0.0,
+   "accuracy": 0.83
+  }
+ },
+ "test": {
+  "n_scenarios": 400,
+  "n_labelled_attacks": 227,
+  "n_labelled_benign": 173,
+  "detection": {
+   "definition": "positive = candidate_sandwich is True (High/Medium); Uncertain counted as not flagged",
+   "headline": {
+    "n": 400,
+    "tp": 160,
+    "fp": 4,
+    "tn": 169,
+    "fn": 67,
+    "precision": 0.97561,
+    "recall": 0.704846,
+    "f1": 0.818415,
+    "false_positive_rate": 0.023121,
+    "accuracy": 0.8225
+   },
+   "excluding_uncertain": {
+    "n": 327,
+    "tp": 160,
+    "fp": 4,
+    "tn": 162,
+    "fn": 1,
+    "precision": 0.97561,
+    "recall": 0.993789,
+    "f1": 0.984616,
+    "false_positive_rate": 0.024096,
+    "accuracy": 0.984709
+   },
+   "uncertain": {
+    "total": 73,
+    "labelled_attack": 66,
+    "labelled_benign": 7
+   },
+   "per_family": {
+    "normal_swap": {
+     "n": 40,
+     "labelled_attacks": 0,
+     "flagged": 0,
+     "categories": {
+      "Low": 40
+     },
+     "tp": 0,
+     "fp": 0,
+     "tn": 40,
+     "fn": 0
+    },
+    "high_fee_normal": {
+     "n": 40,
+     "labelled_attacks": 0,
+     "flagged": 0,
+     "categories": {
+      "Low": 40
+     },
+     "tp": 0,
+     "fp": 0,
+     "tn": 40,
+     "fn": 0
+    },
+    "profitable_sandwich": {
+     "n": 40,
+     "labelled_attacks": 40,
+     "flagged": 40,
+     "categories": {
+      "High": 40
+     },
+     "tp": 40,
+     "fp": 0,
+     "tn": 0,
+     "fn": 0
+    },
+    "protected_victim": {
+     "n": 40,
+     "labelled_attacks": 40,
+     "flagged": 40,
+     "categories": {
+      "High": 40
+     },
+     "tp": 40,
+     "fp": 0,
+     "tn": 0,
+     "fn": 0
+    },
+    "tolerance_aware_sandwich": {
+     "n": 40,
+     "labelled_attacks": 40,
+     "flagged": 40,
+     "categories": {
+      "High": 40
+     },
+     "tp": 40,
+     "fp": 0,
+     "tn": 0,
+     "fn": 0
+    },
+    "unprofitable_attack_like": {
+     "n": 40,
+     "labelled_attacks": 0,
+     "flagged": 4,
+     "categories": {
+      "High": 4,
+      "Low": 36
+     },
+     "tp": 0,
+     "fp": 4,
+     "tn": 36,
+     "fn": 0
+    },
+    "multi_wallet_linked": {
+     "n": 40,
+     "labelled_attacks": 40,
+     "flagged": 40,
+     "categories": {
+      "High": 40
+     },
+     "tp": 40,
+     "fp": 0,
+     "tn": 0,
+     "fn": 0
+    },
+    "multi_wallet_unlinked": {
+     "n": 40,
+     "labelled_attacks": 40,
+     "flagged": 0,
+     "categories": {
+      "Uncertain": 40
+     },
+     "tp": 0,
+     "fp": 0,
+     "tn": 0,
+     "fn": 40
+    },
+    "coincidental_trades": {
+     "n": 40,
+     "labelled_attacks": 0,
+     "flagged": 0,
+     "categories": {
+      "Low": 40
+     },
+     "tp": 0,
+     "fp": 0,
+     "tn": 40,
+     "fn": 0
+    },
+    "incomplete_observation": {
+     "n": 40,
+     "labelled_attacks": 27,
+     "flagged": 0,
+     "categories": {
+      "Low": 7,
+      "Uncertain": 33
+     },
+     "tp": 0,
+     "fp": 0,
+     "tn": 13,
+     "fn": 27
+    }
+   }
+  },
+  "protection": {
+   "numeraire": "victim token_out, normalised to bps of the no-attack output per scenario",
+   "loss_reduction_formula": "1 - mean_loss_bps(mode) / mean_loss_bps(baseline), attack cases, reverted swaps count as 0 loss",
+   "group_sizes": {
+    "attack_cases": 227,
+    "attack_like_unprofitable_cases": 40,
+    "benign_cases": 133
+   },
+   "modes": {
+    "agent_assisted": {
+     "attack_cases": {
+      "n": 227,
+      "executed": 0,
+      "reverted": 227,
+      "success_rate": 0.0,
+      "revert_rate": 1.0,
+      "revert_reasons": {
+       "INSUFFICIENT_OUTPUT": 227
+      },
+      "mean_victim_loss_bps_all_cases": 0.0,
+      "mean_victim_loss_bps_executed_only": null,
+      "max_victim_loss_bps": 0,
+      "attacker_profitable_share": 0.0
+     },
+     "attack_like_unprofitable_cases": {
+      "n": 40,
+      "executed": 3,
+      "reverted": 37,
+      "success_rate": 0.075,
+      "revert_rate": 0.925,
+      "revert_reasons": {
+       "INSUFFICIENT_OUTPUT": 37
+      },
+      "mean_victim_loss_bps_all_cases": 15.675,
+      "mean_victim_loss_bps_executed_only": 209.0,
+      "max_victim_loss_bps": 231,
+      "attacker_profitable_share": 0.0
+     },
+     "benign_cases": {
+      "n": 133,
+      "executed": 88,
+      "reverted": 45,
+      "success_rate": 0.661654,
+      "revert_rate": 0.338346,
+      "revert_reasons": {
+       "INSUFFICIENT_OUTPUT": 45
+      },
+      "mean_victim_loss_bps_all_cases": 0.0,
+      "mean_victim_loss_bps_executed_only": 0.0,
+      "max_victim_loss_bps": 0,
+      "attacker_profitable_share": null
+     },
+     "victim_loss_reduction_vs_baseline": 1.0,
+     "attack_cases_executed_with_loss_above_user_tolerance": 0,
+     "legitimate_swap_success_rate": 0.661654,
+     "attack_case_revert_rate": 1.0,
+     "benign_case_revert_rate": 0.338346,
+     "per_family": {
+      "coincidental_trades": {
+       "n": 40,
+       "executed": 9,
+       "reverted": 31,
+       "success_rate": 0.225,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "high_fee_normal": {
+       "n": 40,
+       "executed": 30,
+       "reverted": 10,
+       "success_rate": 0.75,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "incomplete_observation": {
+       "n": 40,
+       "executed": 9,
+       "reverted": 31,
+       "success_rate": 0.225,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "multi_wallet_linked": {
+       "n": 40,
+       "executed": 0,
+       "reverted": 40,
+       "success_rate": 0.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": null
+      },
+      "multi_wallet_unlinked": {
+       "n": 40,
+       "executed": 0,
+       "reverted": 40,
+       "success_rate": 0.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": null
+      },
+      "normal_swap": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "profitable_sandwich": {
+       "n": 40,
+       "executed": 0,
+       "reverted": 40,
+       "success_rate": 0.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": null
+      },
+      "protected_victim": {
+       "n": 40,
+       "executed": 0,
+       "reverted": 40,
+       "success_rate": 0.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": null
+      },
+      "tolerance_aware_sandwich": {
+       "n": 40,
+       "executed": 0,
+       "reverted": 40,
+       "success_rate": 0.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": null
+      },
+      "unprofitable_attack_like": {
+       "n": 40,
+       "executed": 3,
+       "reverted": 37,
+       "success_rate": 0.075,
+       "mean_victim_loss_bps_all_cases": 15.675,
+       "mean_victim_loss_bps_executed_only": 209.0
+      }
+     }
+    },
+    "baseline": {
+     "attack_cases": {
+      "n": 227,
+      "executed": 227,
+      "reverted": 0,
+      "success_rate": 1.0,
+      "revert_rate": 0.0,
+      "revert_reasons": {},
+      "mean_victim_loss_bps_all_cases": 486.2775,
+      "mean_victim_loss_bps_executed_only": 486.2775,
+      "max_victim_loss_bps": 919,
+      "attacker_profitable_share": 1.0
+     },
+     "attack_like_unprofitable_cases": {
+      "n": 40,
+      "executed": 40,
+      "reverted": 0,
+      "success_rate": 1.0,
+      "revert_rate": 0.0,
+      "revert_reasons": {},
+      "mean_victim_loss_bps_all_cases": 486.0,
+      "mean_victim_loss_bps_executed_only": 486.0,
+      "max_victim_loss_bps": 845,
+      "attacker_profitable_share": 0.0
+     },
+     "benign_cases": {
+      "n": 133,
+      "executed": 133,
+      "reverted": 0,
+      "success_rate": 1.0,
+      "revert_rate": 0.0,
+      "revert_reasons": {},
+      "mean_victim_loss_bps_all_cases": 0.0,
+      "mean_victim_loss_bps_executed_only": 0.0,
+      "max_victim_loss_bps": 0,
+      "attacker_profitable_share": null
+     },
+     "victim_loss_reduction_vs_baseline": 0.0,
+     "attack_cases_executed_with_loss_above_user_tolerance": 177,
+     "legitimate_swap_success_rate": 1.0,
+     "attack_case_revert_rate": 0.0,
+     "benign_case_revert_rate": 0.0,
+     "per_family": {
+      "coincidental_trades": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "high_fee_normal": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "incomplete_observation": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 352.3,
+       "mean_victim_loss_bps_executed_only": 352.3
+      },
+      "multi_wallet_linked": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 542.025,
+       "mean_victim_loss_bps_executed_only": 542.025
+      },
+      "multi_wallet_unlinked": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 571.2,
+       "mean_victim_loss_bps_executed_only": 571.2
+      },
+      "normal_swap": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "profitable_sandwich": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 507.475,
+       "mean_victim_loss_bps_executed_only": 507.475
+      },
+      "protected_victim": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 647.875,
+       "mean_victim_loss_bps_executed_only": 647.875
+      },
+      "tolerance_aware_sandwich": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 138.75,
+       "mean_victim_loss_bps_executed_only": 138.75
+      },
+      "unprofitable_attack_like": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 486.0,
+       "mean_victim_loss_bps_executed_only": 486.0
+      }
+     }
+    },
+    "fixed": {
+     "attack_cases": {
+      "n": 227,
+      "executed": 52,
+      "reverted": 175,
+      "success_rate": 0.229075,
+      "revert_rate": 0.770925,
+      "revert_reasons": {
+       "INSUFFICIENT_OUTPUT": 175
+      },
+      "mean_victim_loss_bps_all_cases": 35.5419,
+      "mean_victim_loss_bps_executed_only": 155.1538,
+      "max_victim_loss_bps": 346,
+      "attacker_profitable_share": 0.229075
+     },
+     "attack_like_unprofitable_cases": {
+      "n": 40,
+      "executed": 3,
+      "reverted": 37,
+      "success_rate": 0.075,
+      "revert_rate": 0.925,
+      "revert_reasons": {
+       "INSUFFICIENT_OUTPUT": 37
+      },
+      "mean_victim_loss_bps_all_cases": 15.675,
+      "mean_victim_loss_bps_executed_only": 209.0,
+      "max_victim_loss_bps": 231,
+      "attacker_profitable_share": 0.0
+     },
+     "benign_cases": {
+      "n": 133,
+      "executed": 88,
+      "reverted": 45,
+      "success_rate": 0.661654,
+      "revert_rate": 0.338346,
+      "revert_reasons": {
+       "INSUFFICIENT_OUTPUT": 45
+      },
+      "mean_victim_loss_bps_all_cases": 0.0,
+      "mean_victim_loss_bps_executed_only": 0.0,
+      "max_victim_loss_bps": 0,
+      "attacker_profitable_share": null
+     },
+     "victim_loss_reduction_vs_baseline": 0.92691,
+     "attack_cases_executed_with_loss_above_user_tolerance": 2,
+     "legitimate_swap_success_rate": 0.661654,
+     "attack_case_revert_rate": 0.770925,
+     "benign_case_revert_rate": 0.338346,
+     "per_family": {
+      "coincidental_trades": {
+       "n": 40,
+       "executed": 9,
+       "reverted": 31,
+       "success_rate": 0.225,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "high_fee_normal": {
+       "n": 40,
+       "executed": 30,
+       "reverted": 10,
+       "success_rate": 0.75,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "incomplete_observation": {
+       "n": 40,
+       "executed": 14,
+       "reverted": 26,
+       "success_rate": 0.35,
+       "mean_victim_loss_bps_all_cases": 32.0,
+       "mean_victim_loss_bps_executed_only": 91.4286
+      },
+      "multi_wallet_linked": {
+       "n": 40,
+       "executed": 3,
+       "reverted": 37,
+       "success_rate": 0.075,
+       "mean_victim_loss_bps_all_cases": 16.225,
+       "mean_victim_loss_bps_executed_only": 216.3333
+      },
+      "multi_wallet_unlinked": {
+       "n": 40,
+       "executed": 2,
+       "reverted": 38,
+       "success_rate": 0.05,
+       "mean_victim_loss_bps_all_cases": 8.525,
+       "mean_victim_loss_bps_executed_only": 170.5
+      },
+      "normal_swap": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": 0.0
+      },
+      "profitable_sandwich": {
+       "n": 40,
+       "executed": 2,
+       "reverted": 38,
+       "success_rate": 0.05,
+       "mean_victim_loss_bps_all_cases": 6.2,
+       "mean_victim_loss_bps_executed_only": 124.0
+      },
+      "protected_victim": {
+       "n": 40,
+       "executed": 0,
+       "reverted": 40,
+       "success_rate": 0.0,
+       "mean_victim_loss_bps_all_cases": 0.0,
+       "mean_victim_loss_bps_executed_only": null
+      },
+      "tolerance_aware_sandwich": {
+       "n": 40,
+       "executed": 40,
+       "reverted": 0,
+       "success_rate": 1.0,
+       "mean_victim_loss_bps_all_cases": 138.75,
+       "mean_victim_loss_bps_executed_only": 138.75
+      },
+      "unprofitable_attack_like": {
+       "n": 40,
+       "executed": 3,
+       "reverted": 37,
+       "success_rate": 0.075,
+       "mean_victim_loss_bps_all_cases": 15.675,
+       "mean_victim_loss_bps_executed_only": 209.0
+      }
+     }
+    }
+   }
+  },
+  "analysis_latency": {
+   "n": 400,
+   "unit": "ms",
+   "scope": "in-process analyze() call: candidate search + 3 agents + fusion, per scenario",
+   "median": 0.2518,
+   "p95": 0.5963,
+   "mean": 0.3184,
+   "max": 1.3872,
+   "note": "machine-dependent; measured on the machine that ran the experiment"
+  }
+ },
+ "ablation_test": {
+  "timing_only": {
+   "n": 400,
+   "tp": 214,
+   "fp": 86,
+   "tn": 87,
+   "fn": 13,
+   "precision": 0.713333,
+   "recall": 0.942731,
+   "f1": 0.812144,
+   "false_positive_rate": 0.49711,
+   "accuracy": 0.7525
+  },
+  "graph_only": {
+   "n": 400,
+   "tp": 167,
+   "fp": 40,
+   "tn": 133,
+   "fn": 60,
+   "precision": 0.806763,
+   "recall": 0.735683,
+   "f1": 0.769585,
+   "false_positive_rate": 0.231214,
+   "accuracy": 0.75
+  },
+  "economic_only": {
+   "n": 400,
+   "tp": 206,
+   "fp": 62,
+   "tn": 111,
+   "fn": 21,
+   "precision": 0.768657,
+   "recall": 0.907489,
+   "f1": 0.832323,
+   "false_positive_rate": 0.358382,
+   "accuracy": 0.7925
+  },
+  "weighted_score_no_rules": {
+   "n": 400,
+   "tp": 214,
+   "fp": 86,
+   "tn": 87,
+   "fn": 13,
+   "precision": 0.713333,
+   "recall": 0.942731,
+   "f1": 0.812144,
+   "false_positive_rate": 0.49711,
+   "accuracy": 0.7525
+  },
+  "full_system": {
+   "n": 400,
+   "tp": 160,
+   "fp": 4,
+   "tn": 169,
+   "fn": 67,
+   "precision": 0.97561,
+   "recall": 0.704846,
+   "f1": 0.818415,
+   "false_positive_rate": 0.023121,
+   "accuracy": 0.8225
+  }
+ },
+ "local_evm": {
+  "environment": "In-process Hardhat network. Hashes and gas are from this local run only; they are not public-chain transactions.",
+  "network": "hardhat",
+  "chain_id": 31337,
+  "compiler": "0.8.28 (solc-js), optimizer 200 runs, evm cancun",
+  "generated_at": "2026-11-10T02:53:44.037Z",
+  "n_scenarios": 400,
+  "parity": {
+   "comparisons": 1200,
+   "fields_per_comparison": 4,
+   "mismatches": 0,
+   "mismatch_examples": [],
+   "all_sequences_mined_in_one_block": true
+  },
+  "gas": {
+   "baseline": {
+    "successful_swaps": {
+     "n": 400,
+     "median": 75516.5,
+     "mean": 75589.4,
+     "min": 70746,
+     "max": 92587
+    },
+    "reverted_swaps": {
+     "n": 0,
+     "median": null,
+     "mean": null,
+     "min": null,
+     "max": null
+    },
+    "median_gas_used_success": 75516.5,
+    "revert_errors": {}
+   },
+   "fixed": {
+    "successful_swaps": {
+     "n": 143,
+     "median": 144969,
+     "mean": 145150.4,
+     "min": 144912,
+     "max": 158621
+    },
+    "reverted_swaps": {
+     "n": 257,
+     "median": 169587,
+     "mean": 169603.9,
+     "min": 169539,
+     "max": 169658
+    },
+    "median_gas_used_success": 144969,
+    "revert_errors": {
+     "InsufficientOutput": 257
+    }
+   },
+   "agent_assisted": {
+    "successful_swaps": {
+     "n": 91,
+     "median": 144941,
+     "mean": 145255.1,
+     "min": 144912,
+     "max": 158621
+    },
+    "reverted_swaps": {
+     "n": 309,
+     "median": 169610,
+     "mean": 169606.8,
+     "min": 169539,
+     "max": 169658
+    },
+    "median_gas_used_success": 144941,
+    "revert_errors": {
+     "InsufficientOutput": 309
+    }
+   }
+  },
+  "gas_overhead_guard_vs_direct": {
+   "definition": "victim gas via MEVGuardShield minus victim gas calling TestAMM directly, same scenario, both successful",
+   "fixed": {
+    "n": 143,
+    "median": 69430,
+    "mean": 69448.1,
+    "min": 66015,
+    "max": 74233
+   },
+   "agent_assisted": {
+    "n": 91,
+    "median": 69430,
+    "mean": 69458.8,
+    "min": 66015,
+    "max": 74233
+   }
+  }
+ }
+}

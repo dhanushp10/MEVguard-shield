@@ -1,0 +1,92 @@
+{
+ "environment": "In-process Hardhat network. Hashes and gas are from this local run only; they are not public-chain transactions.",
+ "network": "hardhat",
+ "chain_id": 31337,
+ "compiler": "0.8.28 (solc-js), optimizer 200 runs, evm cancun",
+ "generated_at": "2026-11-10T02:53:44.037Z",
+ "n_scenarios": 400,
+ "parity": {
+  "comparisons": 1200,
+  "fields_per_comparison": 4,
+  "mismatches": 0,
+  "mismatch_examples": [],
+  "all_sequences_mined_in_one_block": true
+ },
+ "gas": {
+  "baseline": {
+   "successful_swaps": {
+    "n": 400,
+    "median": 75516.5,
+    "mean": 75589.4,
+    "min": 70746,
+    "max": 92587
+   },
+   "reverted_swaps": {
+    "n": 0,
+    "median": null,
+    "mean": null,
+    "min": null,
+    "max": null
+   },
+   "median_gas_used_success": 75516.5,
+   "revert_errors": {}
+  },
+  "fixed": {
+   "successful_swaps": {
+    "n": 143,
+    "median": 144969,
+    "mean": 145150.4,
+    "min": 144912,
+    "max": 158621
+   },
+   "reverted_swaps": {
+    "n": 257,
+    "median": 169587,
+    "mean": 169603.9,
+    "min": 169539,
+    "max": 169658
+   },
+   "median_gas_used_success": 144969,
+   "revert_errors": {
+    "InsufficientOutput": 257
+   }
+  },
+  "agent_assisted": {
+   "successful_swaps": {
+    "n": 91,
+    "median": 144941,
+    "mean": 145255.1,
+    "min": 144912,
+    "max": 158621
+   },
+   "reverted_swaps": {
+    "n": 309,
+    "median": 169610,
+    "mean": 169606.8,
+    "min": 169539,
+    "max": 169658
+   },
+   "median_gas_used_success": 144941,
+   "revert_errors": {
+    "InsufficientOutput": 309
+   }
+  }
+ },
+ "gas_overhead_guard_vs_direct": {
+  "definition": "victim gas via MEVGuardShield minus victim gas calling TestAMM directly, same scenario, both successful",
+  "fixed": {
+   "n": 143,
+   "median": 69430,
+   "mean": 69448.1,
+   "min": 66015,
+   "max": 74233
+  },
+  "agent_assisted": {
+   "n": 91,
+   "median": 69430,
+   "mean": 69458.8,
+   "min": 66015,
+   "max": 74233
+  }
+ }
+}

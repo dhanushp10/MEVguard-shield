@@ -1,0 +1,12 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+contracts/artifacts/
+contracts/cache/
+data/*.sqlite3
+.venv/

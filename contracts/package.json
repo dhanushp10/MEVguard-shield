@@ -1,0 +1,32 @@
+{
+  "name": "mevguard-shield-contracts",
+  "version": "0.1.0",
+  "description": "MEVGuardShield, TestAMM and MockERC20 (research prototype, test networks only)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "experiments": "hardhat run scripts/run-experiments.js",
+    "demo:frontrun": "hardhat run scripts/demo-frontrun.js --network localhost",
+    "verify:local": "hardhat run scripts/verify-deployment.js --network localhost",
+    "smoke:local": "hardhat run scripts/smoke-swap.js --network localhost",
+    "preflight:sepolia": "node scripts/preflight-sepolia.js",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "verify:sepolia": "hardhat run scripts/verify-deployment.js --network sepolia",
+    "smoke:sepolia": "hardhat run scripts/smoke-swap.js --network sepolia"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.1.3",
+    "@nomicfoundation/hardhat-network-helpers": "^1.1.2",
+    "@openzeppelin/contracts": "^5.6.1",
+    "chai": "^4.5.0",
+    "dotenv": "^16.6.1",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.29.1",
+    "solc": "0.8.28"
+  },
+  "private": true
+}

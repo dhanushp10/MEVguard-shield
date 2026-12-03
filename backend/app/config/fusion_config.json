@@ -1,0 +1,28 @@
+{
+  "model_version": "mevguard-fusion-1.0.0",
+  "rule_version": "rules-1.0.0",
+  "weights": {
+    "timing": 0.3,
+    "graph": 0.25,
+    "economic": 0.45
+  },
+  "thresholds": {
+    "medium": 0.45,
+    "high": 0.7
+  },
+  "recommendation": {
+    "tolerance_divisor": {
+      "High": 10,
+      "Medium": 4,
+      "Uncertain": 2,
+      "Low": 1
+    },
+    "min_tolerance_bps": 5,
+    "deadline_cap_seconds": {
+      "High": 60,
+      "Medium": 60,
+      "Uncertain": 120
+    }
+  },
+  "provenance": "Weights are the provisional starting values from the project specification (not tuned). Medium threshold selected on the validation split (seed 20261) by app.evaluation.tune; the test split was not used."
+}

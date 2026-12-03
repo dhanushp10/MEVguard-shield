@@ -1,0 +1,10 @@
+mode,group,n,executed,reverted,success_rate,revert_rate,mean_victim_loss_bps_all_cases,mean_victim_loss_bps_executed_only,max_victim_loss_bps,attacker_profitable_share,revert_reasons,victim_loss_reduction_vs_baseline
+agent_assisted,attack_cases,227,0,227,0.0,1.0,0.0,,0,0.0,"{""INSUFFICIENT_OUTPUT"": 227}",1.0
+agent_assisted,attack_like_unprofitable_cases,40,3,37,0.075,0.925,15.675,209.0,231,0.0,"{""INSUFFICIENT_OUTPUT"": 37}",
+agent_assisted,benign_cases,133,88,45,0.661654,0.338346,0.0,0.0,0,,"{""INSUFFICIENT_OUTPUT"": 45}",
+baseline,attack_cases,227,227,0,1.0,0.0,486.2775,486.2775,919,1.0,{},0.0
+baseline,attack_like_unprofitable_cases,40,40,0,1.0,0.0,486.0,486.0,845,0.0,{},
+baseline,benign_cases,133,133,0,1.0,0.0,0.0,0.0,0,,{},
+fixed,attack_cases,227,52,175,0.229075,0.770925,35.5419,155.1538,346,0.229075,"{""INSUFFICIENT_OUTPUT"": 175}",0.92691
+fixed,attack_like_unprofitable_cases,40,3,37,0.075,0.925,15.675,209.0,231,0.0,"{""INSUFFICIENT_OUTPUT"": 37}",
+fixed,benign_cases,133,88,45,0.661654,0.338346,0.0,0.0,0,,"{""INSUFFICIENT_OUTPUT"": 45}",

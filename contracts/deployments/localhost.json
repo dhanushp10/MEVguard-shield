@@ -1,0 +1,123 @@
+{
+  "generatedBy": "contracts/scripts/deploy.js",
+  "deployedAt": "2026-12-02T17:02:36.790Z",
+  "network": "localhost",
+  "chainId": 31337,
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "poolId": "demo-pool",
+  "feeBps": 30,
+  "contracts": {
+    "MEVGuardShield": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "TestAMM": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "TKA": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "TKB": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+  },
+  "tokens": {
+    "TKA": {
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "decimals": 18
+    },
+    "TKB": {
+      "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "decimals": 18
+    }
+  },
+  "fundedAccounts": [
+    "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  ],
+  "transactions": {
+    "deploy TKA": {
+      "hash": "0xd071a51be24ce19c4906beb66cf306aa4affa719c811808e5b9ed5a9d6d7cd77",
+      "blockNumber": 1,
+      "gasUsed": "512953"
+    },
+    "deploy TKB": {
+      "hash": "0x030203ade93c3e1f5f84a4ddbc36a326c5916bd644fc3efc383ac98880a5c12b",
+      "blockNumber": 2,
+      "gasUsed": "512953"
+    },
+    "deploy TestAMM": {
+      "hash": "0x77c87c5ec6069f296952f0cbcbac534cbbbe15871e131e009c4b3d261ed681ce",
+      "blockNumber": 3,
+      "gasUsed": "777692"
+    },
+    "deploy MEVGuardShield": {
+      "hash": "0x599e20ffdbed8e32c56cd020c887eb8501cac911ea828199ad9f68a3a59d7580",
+      "blockNumber": 4,
+      "gasUsed": "796101"
+    },
+    "mint TKA reserve": {
+      "hash": "0xc5709adb600ff582834f63f1dec5d576fc746ce920a0c7cfdea00d818493d66c",
+      "blockNumber": 5,
+      "gasUsed": "68427"
+    },
+    "mint TKB reserve": {
+      "hash": "0xe1a78edc86231b7326c76514b14d8a4463def01de8db73c986177306dfc923fb",
+      "blockNumber": 6,
+      "gasUsed": "68427"
+    },
+    "approve TKA to AMM": {
+      "hash": "0x905b716e1f6f85ffafed11a9cad89faf59e7e2222254ba4cd148a9c0eab80451",
+      "blockNumber": 7,
+      "gasUsed": "46378"
+    },
+    "approve TKB to AMM": {
+      "hash": "0x4a883437f27d6e77520e1c06ad37ba316a83155eedb4c7b3750806cd26ddf04a",
+      "blockNumber": 8,
+      "gasUsed": "46378"
+    },
+    "add liquidity": {
+      "hash": "0x8abfd066c38ff420022f6ec4997af393a3f53257b729151833a4808dad2bf528",
+      "blockNumber": 9,
+      "gasUsed": "135211"
+    },
+    "guard: set router": {
+      "hash": "0xb1330a266ce14093b1034623884b193b79c3eeb75e6c65ee1b3304154f7c48c9",
+      "blockNumber": 10,
+      "gasUsed": "50401"
+    },
+    "guard: support TKA": {
+      "hash": "0x68a636822ea00041dd9e4f48c45d67f48c43cdd901e4c8d418121a2dafd9f356",
+      "blockNumber": 11,
+      "gasUsed": "47888"
+    },
+    "guard: support TKB": {
+      "hash": "0x40fd588ea21ef8b84ab4c229500dff36ec48324a8a6f0bb0c0405f21bf1bbe43",
+      "blockNumber": 12,
+      "gasUsed": "47888"
+    },
+    "fund TKA 0x709979": {
+      "hash": "0x9b6e08d4ce493e7af4e81c0563920efe34b66ebb476c85ac86b1084e8872e2cc",
+      "blockNumber": 13,
+      "gasUsed": "51339"
+    },
+    "fund TKB 0x709979": {
+      "hash": "0x04071f80100ee88380a3f3191148aff8ed67896b50d01e590cc82f160f8ca0df",
+      "blockNumber": 14,
+      "gasUsed": "51339"
+    },
+    "fund TKA 0x3C44Cd": {
+      "hash": "0x59a9f7869b2f65c35070c7877228f20fd9dcf02cb6bdd9925003725622696e98",
+      "blockNumber": 15,
+      "gasUsed": "51327"
+    },
+    "fund TKB 0x3C44Cd": {
+      "hash": "0xe624680fc727e9ce7f10f74368ee6a0f322da69730f286ce8b65099b10cd0380",
+      "blockNumber": 16,
+      "gasUsed": "51327"
+    },
+    "fund TKA 0x90F79b": {
+      "hash": "0xafaa5bdf67dac148dc6202b6952283adae8c29aa7c7f742ca71397a1037ac190",
+      "blockNumber": 17,
+      "gasUsed": "51339"
+    },
+    "fund TKB 0x90F79b": {
+      "hash": "0xc489984116cdcf8ca8587a7280baee5cbc20268fe83ab02c4f16352c577f3036",
+      "blockNumber": 18,
+      "gasUsed": "51339"
+    }
+  },
+  "note": "Valueless mock tokens and a test AMM. Research prototype, not audited."
+}
